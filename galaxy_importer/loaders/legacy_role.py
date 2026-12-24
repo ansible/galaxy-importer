@@ -131,7 +131,7 @@ class LegacyRoleLoader:
         if self.cfg.offline_ansible_lint:
             cmd.append("--offline")
 
-        self.log.debug("CMD:", "".join(cmd))
+        self.log.debug("CMD: %s", " ".join(cmd))
 
         proc = Popen(cmd, encoding="utf-8", stdout=PIPE, stderr=PIPE)
 
