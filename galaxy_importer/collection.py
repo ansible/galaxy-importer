@@ -120,7 +120,7 @@ def _build_collection(git_clone_path, output_path, logger=None):
             )
         )
 
-    # TODO(awcrosby): Use regex to get filename from stdout, compine with output_path in case
+    # TODO(awcrosby): Use regex to get filename from stdout, combine with output_path in case
     #  cli output ever changes from:
     #       Created collection for <namespace>.<name> at /<path>/<artifact>.tar.gz
     stdout = result.stdout.decode("utf-8").rstrip()
@@ -168,7 +168,7 @@ def _extract_archive(fileobj, extract_dir):
     if hasattr(tarfile, "data_filter"):
         # Python added support for tarfile extraction filtering (PEP706) in
         # response to CVE-2007-4559. This was introduced in Py3.12, although
-        # backported to other some earlier versions, and the default behavior
+        # backported to some other earlier versions, and the default behavior
         # will change in Python 3.14
         _extract_kwargs["filter"] = "data"
     with tarfile.open(fileobj=fileobj, mode="r") as tf:
